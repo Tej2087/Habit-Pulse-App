@@ -1,0 +1,7 @@
+{
+  "name": "HabitPulse",
+  "description": "A beautiful daily routine and habit tracking application with weekly streak rewards and customizable reminder alarms.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

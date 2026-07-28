@@ -1,0 +1,1 @@
+// File deleted to remove Yearly Pulse Grid logic as requested.

@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile and earned collectibles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "onboardingComplete": { "type": "boolean" },
+        "pronouns": { "type": "string" },
+        "collectibles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "muscleGroup": { "type": "string" },
+              "weekNumber": { "type": "number" },
+              "year": { "type": "number" },
+              "dateAwarded": { "type": "number" },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "Category": {
+      "title": "Habit Category",
+      "description": "Custom categories for routines.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["id", "userId", "label", "color"]
+    },
+    "Routine": {
+      "title": "Routine Protocol",
+      "description": "Definition of a habit/routine.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "weeklyGoal": { "type": "number" },
+        "reminderTime": { "type": "string" },
+        "alarmEnabled": { "type": "boolean" },
+        "repeatDays": { "type": "array", "items": { "type": "number" } },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "title", "category", "priority", "repeatDays"]
+    },
+    "CompletionLog": {
+      "title": "Completion Log",
+      "description": "Record of a routine completion on a specific date.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "routineId": { "type": "string" },
+        "date": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "userId", "routineId", "date", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document."
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "User custom categories."
+    },
+    "/routines/{routineId}": {
+      "schema": "Routine",
+      "description": "User routine protocols."
+    },
+    "/logs/{logId}": {
+      "schema": "CompletionLog",
+      "description": "Daily completion logs."
+    }
+  }
+}
