@@ -39,9 +39,3 @@ Designed around a dark luxury palette (`#0F1115` Rich Black, `#1C1E24` Gunmetal,
 - Node.js 18.0 or higher
 - npm or yarn
 
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
-   cd YOUR_REPOSITORY_NAME
